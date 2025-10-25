@@ -1,0 +1,55 @@
+<!-- Started on June 07, 2023 (only copying information and hints from assignment text) -->
+<!-- Since the task was so overwhelming, I procrastinated and fell off for 2 months -->
+<!-- Restarted on August 08-09 and finally finished on August 15-17, 2023 :) -->
+
+<!-- TODO FOUR -->
+
+{% extends "layout.html" %}
+
+{% block title %}
+    Portfolio Overview
+{% endblock %}
+
+{% block main %}
+    <h3><u>Portfolio Overview</u></h3>
+    <br>
+    <!-- Display an HTML table summarizing which stocks the user owns, the numbers of shares owned, the current price of each stock and the total value of each holding. -->
+    <table class="table table-bordered table-striped mx-auto w-50">
+        <thead class="thead-light" align="right">
+            <tr>
+                <th>Symbol</th>
+                <th>Shares</th>
+                <th>Price</th>
+                <th>Value</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for stock in stocks %}
+            <tr>
+                <td align="right">{{ stock.symbol }}</td>
+                <td align="right">{{ stock.total_shares }}</td>
+                <td align="right">{{ stock.price | usd }}</td>
+                <td align="right">{{ (stock.price * stock.total_shares) | usd }}</td>
+            </tr>
+        <!-- I ended up having an extra space between the below "%}" and it caused the page not being able to load -->
+        {% endfor %}
+        <!-- Also display the user’s current cash balance along with a grand total (i.e., stocks’ total value plus cash) -->
+        </tbody>
+    </table>
+
+    <table class="table table-bordered table-striped mx-auto w-50">
+        <tr>
+            <td>Stocks</td>
+            <td align="right">{{ total_value | usd }}</td>
+        </tr>
+        <tr>
+            <td>Cash ($)</td>
+            <td align="right">{{ cash | usd }}</td>
+        </tr>
+        <tr>
+            <td><b>Grand Total</b></td>
+            <td align="right"><b>{{ grand_total | usd }}</b></td>
+        </tr>
+    </tbody>
+    </table>
+{% endblock %}

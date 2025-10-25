@@ -1,0 +1,59 @@
+/* Done on April 5, 2023 */
+
+/* TODO: Have at least one stylesheet file of your own creation, styles.css, which uses...
+         ... at least five (5) different CSS selectors (e.g. tag (example), class (.example), or ID (#example)),
+         ... and within which you use a total of at least five (5) different CSS properties, such as font-size, or margin. */
+
+body {
+    text-align: left;
+}
+
+h1, h2, h3 {
+    padding: 30px 0px 0px 30px;
+    text-decoration: underline;
+    font-family: arial;
+    font-weight: bold;
+}
+
+h4 {
+    padding: 30px 0px 0px 30px;
+    font-family: arial;
+    color: lightgrey;
+}
+
+p {
+    padding: 0px 30px 0px 30px;
+    font-size: 18px;
+}
+
+th {
+    padding: 0px 30px 0px 30px;
+}
+
+.nav-link {
+    border: 2px;
+    border-color: orange;
+}
+
+#whiteButton {
+    margin-left: 5px;
+    background-color: white;
+    color: lightgrey;
+    border: 1px solid lightgrey;
+    border-radius: 5px;
+    padding: 0px 20px 0px 20px;
+}
+
+#mystery {
+    color: lightgrey;
+    text-decoration: none;
+}
+
+#bjj {
+    padding: 0px 30px 0px 30px;
+}
+
+#image_subtitle {
+    padding: 0px 30px 0px 30px;
+    font-size: 8px;
+}

@@ -1,0 +1,27 @@
+<!-- Started on June 07, 2023 (only copying information and hints from assignment text) -->
+<!-- Since the task was so overwhelming, I procrastinated and fell off for 2 months -->
+<!-- Restarted on August 08-09 and finally finished on August 15-17, 2023 :) -->
+
+<!-- TODO THREE -->
+
+{% extends "layout.html" %}
+
+{% block title %}
+    Buy Stocks
+{% endblock %}
+
+{% block main %}
+    <h3><u>Buy Stocks</u></h3>
+    <br>
+    <!-- Submit the user’s input via POST to /buy -->
+    <form action="/buy" method="post">
+        <div class="mb-3">
+            <!-- Require that a user inputs a stock’s symbol, implemented as a text field whose name is symbol -->
+            <input autocomplete="off" autofocus class="form-control mx-auto w-auto" name="symbol" placeholder="Symbol" type="text">
+            <br>
+            <!-- Require that a user inputs a number of shares, implemented as a text field whose name is shares -->
+            <input autocomplete="off" autofocus class="form-control mx-auto w-auto" name="shares" placeholder="Number of Shares" type="number">
+        </div>
+        <button class="btn btn-primary" type="submit">Buy</button>
+    </form>
+{% endblock %}

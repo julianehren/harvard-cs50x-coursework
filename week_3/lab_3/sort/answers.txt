@@ -1,0 +1,55 @@
+Done on January 24, 2023
+
+sort1 uses: Bubble Sort
+How do you know?: I know because "bubble sort" should take the least steps to run though the simple sorted orders (smallest lower bound of Omega = n).
+
+sort2 uses: Merge Sort
+How do you know?: I know because "merge sort" should take the least steps to run though the complicated random and reversed orders (smallest upper bound of big O = n log n).
+
+sort3 uses: Selection Sort
+How do you know?: Per method of elimination, selection sort has to be number 3.
+
+Measurement results:
+
+random: sort2 < sort3 < sort1
+sort2 random5000 = 0.045s
+sort1 random5000 = 0.081s
+sort3 random5000 = 0.083s
+sort2 random10000 = 0.109s
+sort3 random10000 = 0.170s
+sort1 random10000 = 0.323s
+sort2 random50000 = 0.359s
+sort3 random50000 = 2.978s
+sort1 random50000 = 7.571s
+
+reversed: sort2 < sort3 < sort1
+sort3 reversed5000 = 0.069s
+sort2 reversed5000 = 0.073s
+sort1 reversed5000 = 0.079s
+sort2 reversed10000 = 0.099s
+sort3 reversed10000 = 0.166s
+sort1 reversed10000 = 0.281s
+sort2 reversed50000 = 0.324s
+sort3 reversed50000 = 3.228s
+sort1 reversed50000 = 5.530s
+
+sorted: sort1 < sort2 < sort3
+sort2 sorted5000 = 0.022s
+sort1 sorted5000 = 0.024s
+sort3 sorted5000 = 0.068s
+sort2 sorted10000 = 0.096s
+sort1 sorted10000 = 0.135s
+sort3 sorted10000 = 0.150s
+sort1 sorted50000 = 0.361s
+sort2 sorted50000 = 1.019s
+sort3 sorted50000 = 3.410s
+
+Lower bound (Omega): bubble (n) < merge (n log n) < selection (n^2)
+--> Relevant if sorting order lines up perfectly.
+--> That means fort sorted.txt, the order should be "bubble < merge < selection" --> "sort1 < sort2 < sort3"
+--> This discrepancy should be lower in smaller data sets.
+
+Upper bound (O): merge (n log n) < selection (n^2) = bubble (n^2)
+--> Relevant if sorting order doesn't line up well.
+--> That means for complicated number mixes like random or reverse, the order should be merge < selection = bubble
+--> This discrepancy should be lower in smaller data sets.

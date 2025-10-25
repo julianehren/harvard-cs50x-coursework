@@ -1,0 +1,90 @@
+<!-- Done on March 24, 2023 -->
+
+    <!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap" rel="stylesheet">
+        <link href="styles.css" rel="stylesheet">
+        <title>Trivia!</title>
+        <script>
+
+            // TODO: Add code to check answers to questions using JavaScript.
+
+            // Wait for DOM (Document Object Model) to be loaded fully before running any scripts.
+            document.addEventListener("DOMContentLoaded", function() {
+
+                // If a user clicks on a button with the correct answer, the button should turn green and text should appear beneath the question that says “Correct!”.
+                // First solution (working):
+                // function correct() {
+                //    document.querySelector(".correct").style.backgroundColor = "green";
+                //    document.getElementById("answer1").innerHTML = "Correct!";}
+
+                let correct = document.querySelector(".correct");
+                correct.addEventListener("click", function() {
+                    correct.style.backgroundColor = "green";
+                    document.querySelector("#feedback1").innerHTML = "Correct!";
+                });
+
+                // If a user clicks on a button with an incorrect answer, the button should turn red and text should appear beneath the question that says “Incorrect”.
+                // First solution (not working):
+                // function incorrect() {
+                //    document.querySelector(".incorrect").style.backgroundColor = "red";
+                //    document.getElementById("answer1").innerHTML = "Incorrect";}
+
+                let incorrect = document.querySelectorAll(".incorrect");
+                for (let i = 0; i < incorrect.length; i++) {
+                        incorrect[i].addEventListener("click", function() {
+                            incorrect[i].style.backgroundColor = "red";
+                            document.querySelector("#feedback1").innerHTML = "Incorrect";
+                        });
+                }
+
+                let answer2 = document.querySelector("#answer2");
+                let button2 = document.querySelector("#button2");
+                button2.addEventListener("click", function() {
+                    if (answer2.value == "Lionel Messi") {          // If the user types the correct answer and presses the confirmation button, the input field should turn green and text should appear beneath the question that says “Correct!”.
+                        answer2.style.backgroundColor = "green";
+                        document.querySelector("#feedback2").innerHTML = "Correct!";
+                    } else {                                        // If the user types an incorrect answer and presses the confirmation button, the text field should turn red and text should appear beneath the question that says “Incorrect”.
+                        answer2.style.backgroundColor = "red";
+                        document.querySelector("#feedback2").innerHTML = "Incorrect";
+                    }
+                });
+            });
+
+        </script>
+    </head>
+    <body>
+        <div class="header">
+            <h1>Trivia!</h1>
+        </div>
+
+        <div class="container">
+            <div class="section">
+                <h2>Part 1: Multiple Choice </h2>
+                <hr>
+                <!-- TODO: Add multiple choice question here -->
+                <h3>Which character wears a belt over his eyes in Final Fantasy 9?</h3>
+                <p id="feedback1"></p>
+                <button type="submit" class="incorrect">Amarant</button>
+                <button type="submit" class = "correct">Blank</button>
+                <button type="submit" class="incorrect">Marcus</button>
+                <button type="submit" class="incorrect">Steiner</button>
+                <button type="submit" class="incorrect">Zidane</button>
+
+            </div>
+
+            <div class="section">
+                <h2>Part 2: Free Response</h2>
+                <hr>
+                <!-- TODO: Add free response question here -->
+                <h3>Who received the "Golden Ball" trophy for best player of the tournament at the FIFA World Cup 2022 in Qatar?</h3>
+                <input type="text" id="answer2" placeholder="Franz Beckenbauer">
+                <button type="submit" id="button2">Check Answer</button>
+                <p id="feedback2"></p>
+
+            </div>
+        </div>
+    </body>
+</html>

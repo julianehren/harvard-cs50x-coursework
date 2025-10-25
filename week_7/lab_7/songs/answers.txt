@@ -1,0 +1,16 @@
+Done on June 2, 2023
+
+If songs.db contains the top 100 songs of one listener from 2018, how would you characterize their audio aura?
+
+According to the data, the average energy of the top 100 songs is 0.65906 (min: 0.296, max: 0.909), the average valence is 0.484443 (min: 0.0796, max: 0.931)
+and the average danceability is 0.71646 (min: 0.258, max: 0.964). If you assume that the min/max values for a song in gerneral range from 0-1, one could assume
+that this represents on average an inclination towards songs that are above average energy, medium valence and also above average danceablily. After consulting
+the different audio aura colors, this would be most aligned with the color purple and/or orange. Purple: This aura color pairs well with passionate music listeners.
+Purple auras tune in to get amped up, entertained, and moving while they navigate the twists and turns of their day. Orange: Oranges are the rebellious and bold type.
+They share a need for high-energy, confidence-boosting sounds.
+
+Hypothesize about why the way you’ve calculated this aura might not be very representative of the listener. What better ways of calculating this aura would you propose?
+
+I could imagine that also integrating the other metrics like loudness, tempo, key and speechiness would helpful to give a more detailed picture of a person's preferences.
+I'd say that just because a song is high energy does not say a lot about whether the listener uses the song to pump up their energy levels, if they use it to cope with
+feelings of sadness or what have you. Also one should consider the total playtime of songs, not the songs that where played the most (albeit for only 2 seconds each time).

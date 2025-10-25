@@ -1,0 +1,46 @@
+<!-- Started on June 07, 2023 (only copying information and hints from assignment text) -->
+<!-- Since the task was so overwhelming, I procrastinated and fell off for 2 months -->
+<!-- Restarted on August 08-09 and finally finished on August 15-17, 2023 :) -->
+
+<!-- TODO SIX -->
+
+{% extends "layout.html" %}
+
+{% block title %}
+    Transaction History
+{% endblock %}
+
+{% block main %}
+    <h3><u>Transaction History</u></h2>
+    <br>
+    <table class="table table-bordered table-striped mx-auto w-50">
+        <thead class="thead-light" align="right">
+            <tr>
+                <th>Type</th>
+                <th>Symbol</th>
+                <th>Shares</th>
+                <th>Price</th>
+                <th>Total</th>
+                <th>Timestamp</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for transaction in transactions %}
+            <tr>
+                <!-- For each row, make clear whether a stock was bought or sold, include the stock’s symbol, the (purchase or sale) price, -->
+                <!-- the number of shares bought or sold, and the date and time at which the transaction occurred -->
+                {% if transaction.shares > 0 %}
+                <td align="right">Buy</td>
+                {% elif transaction.shares < 0 %}
+                <td align="left">Sell</td>
+                {% endif %}
+                <td align="right">{{ transaction.symbol }}</td>
+                <td align="right">{{ transaction.shares }}</td>
+                <td align="right">{{ transaction.price | usd }}</td>
+                <td align="right">{{ (transaction.shares * transaction.price) | usd }}</td>
+                <td align="right">{{ transaction.timestamp }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

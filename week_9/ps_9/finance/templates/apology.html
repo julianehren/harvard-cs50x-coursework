@@ -1,0 +1,11 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Apology
+{% endblock %}
+
+{% block main %}
+    <!-- Recall that apology in helpers.py took two arguments: message, which was passed to render_template as the value of bottom, and, optionally, code -->
+    <!-- which was passed to render_template as the value of top. Notice in apology.html how those values are ultimately used! And here’s why: https://memegen.link/ -->
+    <img alt="{{ top }}" class="border img-fluid" src="http://memegen.link/custom/{{ top | urlencode }}/{{ bottom | urlencode }}.jpg?alt=https://i.imgur.com/CsCgN7Ll.png&width=400" title="{{ top }}">
+{% endblock %}

@@ -1,0 +1,31 @@
+<!-- Started on June 07, 2023 (only copying information and hints from assignment text) -->
+<!-- Since the task was so overwhelming, I procrastinated and fell off for 2 months -->
+<!-- Restarted on August 08-09 and finally finished on August 15-17, 2023 :) -->
+
+<!-- TODO FIVE -->
+
+{% extends "layout.html" %}
+
+{% block title %}
+    Sell Stocks
+{% endblock %}
+
+{% block main %}
+    <h3><u>Sell Stocks</u></h3>
+    <br>
+    <!-- # Submit the user’s input via POST to /sell -->
+    <form action="/sell" method="post">
+        <div class="mb-3">
+            <!-- Require that a user input a stock’s symbol, implemented as a select menu whose name is symbol -->
+            <select multiple class="form-control mx-auto w-25" name="symbol" autofocus>
+                {% for stock in stocks %}
+                <option value="{{ stock.symbol }}">{{ stock.symbol }}</option>
+                {% endfor %}
+            </select>
+            <br>
+            <!-- # Require that a user input a number of shares, implemented as a text field whose name is shares -->
+            <input autocomplete="off" class="form-control mx-auto w-25" name="shares" placeholder="Number of Shares" type="number">
+        </div>
+        <button class="btn btn-primary" type="submit">Sell</button>
+    </form>
+{% endblock %}

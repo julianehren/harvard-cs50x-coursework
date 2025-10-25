@@ -1,0 +1,24 @@
+Done on April 18, 2023
+
+Times:
+
+10 simulations: 0m0.026s
+100 simulations: 0m0.027s
+1000 simulations: 0m0.033s
+10000 simulations: 0m0.109s
+100000 simulations: 0m0.724s
+1000000 simulations: 0m7.429s
+
+Questions:
+
+Which predictions, if any, proved incorrect as you increased the number of simulations?:
+
+In my case, increasing the number of simulations above 1000 did not lead to any changes in the order of the top 5 favorites for winning the title (1. Belgium, 2. Brazil, 3. Portugal, 4. Spain, 5. Switzerland).
+Nonetheless, decreasing the number of simulations below 1000 lead to slightly different outcomes. 100 simulations: 1. Belgium, 2. Brazil, 3. Switzerland, 4. Portugual and 5. Spain.
+10 simulations: 1. Brazil, 2. Belgium, 3. Switzerland and 4. Uruguay. Here, Portugual, our legitimate contender for 3. did not even show up in the results.
+
+Suppose you're charged a fee for each second of compute time your program uses.
+After how many simulations would you call the predictions "good enough"?:
+
+It seems like the predictions and the respective winning percentages  stabilized after about 1000 simulations.
+Therefore, I would probably call the predictions "good enough" after around 1000-5000 simulations.
